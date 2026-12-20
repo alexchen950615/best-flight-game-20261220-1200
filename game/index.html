@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glacier Rescue — Kestrel Over the Icefall</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0b1622;overflow:hidden;
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#eaf4fb}
+  #wrap{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%}
+  #vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(4,12,20,.42) 100%)}
+  .panel{position:absolute;background:rgba(8,22,36,.78);border:1px solid rgba(140,205,240,.45);
+    border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+  #title{left:34px;top:34px;width:430px;padding:22px 24px 18px}
+  #title .kicker{letter-spacing:.34em;font-size:11px;color:#8fd3f4;font-weight:700}
+  #title h1{margin:4px 0 2px;font-size:44px;line-height:1.02;font-weight:800;letter-spacing:.01em}
+  #title h1 span{color:#ffb340}
+  #title .sub{font-size:14.5px;line-height:1.45;color:#cfe6f4;margin:8px 0 12px}
+  .course{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin:5px 0;
+    border:1px solid rgba(140,205,240,.28);border-radius:9px;font-size:13.5px;background:rgba(16,40,60,.55)}
+  .course b{color:#fff}.course .meta{color:#9fc6dd;white-space:nowrap}
+  .course.sel{border-color:#ffb340;background:rgba(80,52,10,.5)}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;font-size:12.5px;color:#bcd9ea;margin-top:12px}
+  .keys b{color:#fff;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-bottom-width:2px;border-radius:5px;padding:0 5px;margin-right:5px;font-size:11.5px}
+  #launch{margin-top:14px;font-size:16px;font-weight:800;color:#10222f;background:#ffb340;
+    border-radius:9px;padding:10px 14px;text-align:center;letter-spacing:.04em}
+  #best{margin-top:9px;font-size:12.5px;color:#8fd3f4;text-align:center}
+  #results{left:50%;top:50%;transform:translate(-50%,-50%);width:460px;padding:24px 28px;display:none;text-align:center}
+  #results h2{margin:0 0 4px;font-size:34px}
+  #results .grade{font-size:74px;font-weight:900;color:#ffb340;line-height:1.05;text-shadow:0 4px 24px rgba(255,160,40,.35)}
+  #results table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+  #results td{padding:5px 4px;border-bottom:1px solid rgba(140,205,240,.2);text-align:left;color:#cfe6f4}
+  #results td:last-child{text-align:right;color:#fff;font-weight:700}
+  #results .again{margin-top:12px;font-weight:800;color:#ffb340;font-size:15px}
+  #toast{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:26px;font-weight:800;
+    color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:0;transition:opacity .25s;pointer-events:none;
+    letter-spacing:.03em;text-align:center}
+  #paused{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:40px;font-weight:900;
+    letter-spacing:.3em;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.7);display:none}
+  @media (max-width:760px){#title{width:calc(100% - 40px);left:12px;top:12px}#title h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="sky"></canvas>
+  <div id="vignette"></div>
+  <div id="toast"></div>
+  <div id="paused">PAUSED</div>
+
+  <section id="title" class="panel" aria-label="Glacier Rescue title screen">
+    <div class="kicker">ALPINE RESCUE SQUADRON · SORTIE 7</div>
+    <h1>GLACIER<br><span>RESCUE</span></h1>
+    <p class="sub">Climbers are stranded above the icefall and the weather window is closing.
+      Thread the rescue rings, drop your supply pods on the orange tents, then put the
+      ski-plane down on the glacier strip — gently.</p>
+    <div id="courses"></div>
+    <div class="keys">
+      <div><b>W</b><b>S</b> throttle</div><div><b>↑</b><b>↓</b> pitch</div>
+      <div><b>←</b><b>→</b> bank / turn</div><div><b>Shift</b> boost</div>
+      <div><b>Space</b> drop pod</div><div><b>C</b> camera</div>
+      <div><b>G</b> autopilot assist</div><div><b>P</b> pause · <b>R</b> restart</div>
+      <div><b>1</b><b>2</b><b>3</b> pick course</div><div><b>M</b> sound on/off</div>
+    </div>
+    <div id="launch">PRESS ENTER TO FLY</div>
+    <div id="best"></div>
+  </section>
+
+  <section id="results" class="panel" aria-label="Sortie results">
+    <h2 id="resTitle">Sortie complete</h2>
+    <div class="grade" id="resGrade">A</div>
+    <table id="resTable"></table>
+    <div class="again">ENTER — fly again &nbsp;·&nbsp; ESC — back to base</div>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
